@@ -17,6 +17,7 @@ import {
   Bell,
   BookOpen,
   Star,
+  Building2,
   Settings as SettingsIcon,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -42,6 +43,7 @@ function navItems(lang: Locale) {
     { href: "/alerts", label: t.alerts, icon: Bell },
     { href: "/decision-memory", label: t.decisionMemory, icon: BookOpen },
     { href: "/reviews", label: t.reviews, icon: Star },
+    { href: "/properties", label: t.properties, icon: Building2 },
     { href: "/settings", label: t.settings, icon: SettingsIcon },
   ];
 }

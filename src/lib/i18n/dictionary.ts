@@ -19,6 +19,7 @@ export interface Dict {
     alerts: string;
     decisionMemory: string;
     reviews: string;
+    properties: string;
     settings: string;
     footer: string;
   };
@@ -380,6 +381,64 @@ export interface Dict {
     roles: { role: string; user: string; access: string }[];
     automationActionLabels: Record<string, string>;
   };
+  properties: {
+    title: string;
+    subtitle: string;
+    addApartment: string;
+    editApartment: string;
+    emptyTitle: string;
+    emptyBody: string;
+    loading: string;
+    colApartment: string;
+    colAddress: string;
+    colStatus: string;
+    colRent: string;
+    colTenant: string;
+    colActions: string;
+    occupied: string;
+    vacant: string;
+    noTenant: string;
+    edit: string;
+    delete: string;
+    confirmDelete: string;
+    confirmDeleteBody: string;
+    markVacant: string;
+    manageLease: string;
+    addLease: string;
+    editLease: string;
+    apartmentSection: string;
+    leaseSection: string;
+    name: string;
+    address: string;
+    tenantName: string;
+    phone: string;
+    email: string;
+    leaseStart: string;
+    leaseEnd: string;
+    monthlyRent: string;
+    dueDay: string;
+    deposit: string;
+    save: string;
+    cancel: string;
+    totalApartments: string;
+    occupiedCount: string;
+    vacantCount: string;
+    monthlyIncome: string;
+    optional: string;
+    dueDayValue: (n: number) => string;
+    errors: {
+      nameRequired: string;
+      tenantRequired: string;
+      emailInvalid: string;
+      startRequired: string;
+      endRequired: string;
+      endAfterStart: string;
+      rentPositive: string;
+      dueDayRange: string;
+      depositNegative: string;
+      dateInvalid: string;
+    };
+  };
 }
 
 const en: Dict = {
@@ -403,6 +462,7 @@ const en: Dict = {
     alerts: "Alerts",
     decisionMemory: "Decision Memory",
     reviews: "Customer Reviews",
+    properties: "Properties",
     settings: "Settings",
     footer: "Demo data — not connected to live systems.",
   },
@@ -889,6 +949,64 @@ const en: Dict = {
       "Move idle cash to short-duration treasury": "Move idle cash to short-duration treasury",
     },
   },
+  properties: {
+    title: "Properties",
+    subtitle: "Your rented apartments, tenants and leases",
+    addApartment: "Add apartment",
+    editApartment: "Edit apartment",
+    emptyTitle: "No apartments yet",
+    emptyBody: "Add your first apartment to start tracking tenants and leases. Data is saved only in this browser.",
+    loading: "Loading…",
+    colApartment: "Apartment",
+    colAddress: "Address",
+    colStatus: "Status",
+    colRent: "Monthly rent",
+    colTenant: "Tenant",
+    colActions: "Actions",
+    occupied: "Occupied",
+    vacant: "Vacant",
+    noTenant: "—",
+    edit: "Edit",
+    delete: "Delete",
+    confirmDelete: "Delete apartment",
+    confirmDeleteBody: "This removes the apartment and its lease. This cannot be undone.",
+    markVacant: "Mark vacant",
+    manageLease: "Manage lease",
+    addLease: "Add tenant & lease",
+    editLease: "Edit tenant & lease",
+    apartmentSection: "Apartment",
+    leaseSection: "Tenant & lease",
+    name: "Name / unit",
+    address: "Address",
+    tenantName: "Tenant name",
+    phone: "Phone",
+    email: "Email",
+    leaseStart: "Lease start",
+    leaseEnd: "Lease end",
+    monthlyRent: "Monthly rent (MXN)",
+    dueDay: "Due day of month",
+    deposit: "Deposit (MXN)",
+    save: "Save",
+    cancel: "Cancel",
+    totalApartments: "Apartments",
+    occupiedCount: "Occupied",
+    vacantCount: "Vacant",
+    monthlyIncome: "Monthly rent roll",
+    optional: "optional",
+    dueDayValue: (n) => `Day ${n}`,
+    errors: {
+      nameRequired: "Name is required.",
+      tenantRequired: "Tenant name is required.",
+      emailInvalid: "Enter a valid email.",
+      startRequired: "Lease start is required.",
+      endRequired: "Lease end is required.",
+      endAfterStart: "Lease end must be after lease start.",
+      rentPositive: "Rent must be a whole number greater than 0.",
+      dueDayRange: "Due day must be a whole number from 1 to 31.",
+      depositNegative: "Deposit must be a whole number of 0 or more.",
+      dateInvalid: "Enter a valid date.",
+    },
+  },
 };
 
 const es: Dict = {
@@ -912,6 +1030,7 @@ const es: Dict = {
     alerts: "Alertas",
     decisionMemory: "Memoria de Decisiones",
     reviews: "Reseñas de Clientes",
+    properties: "Propiedades",
     settings: "Configuración",
     footer: "Datos de demostración — no conectado a sistemas en vivo.",
   },
@@ -1396,6 +1515,64 @@ const es: Dict = {
       "Renegotiate vendor contract": "Renegociar contrato con proveedor",
       "Post AI-generated tax scenario for review": "Publicar escenario fiscal generado por IA para revisión",
       "Move idle cash to short-duration treasury": "Mover caja ociosa a instrumentos de corto plazo",
+    },
+  },
+  properties: {
+    title: "Propiedades",
+    subtitle: "Tus departamentos en renta, inquilinos y contratos",
+    addApartment: "Agregar departamento",
+    editApartment: "Editar departamento",
+    emptyTitle: "Aún no hay departamentos",
+    emptyBody: "Agrega tu primer departamento para dar seguimiento a inquilinos y contratos. Los datos se guardan solo en este navegador.",
+    loading: "Cargando…",
+    colApartment: "Departamento",
+    colAddress: "Dirección",
+    colStatus: "Estado",
+    colRent: "Renta mensual",
+    colTenant: "Inquilino",
+    colActions: "Acciones",
+    occupied: "Ocupado",
+    vacant: "Vacío",
+    noTenant: "—",
+    edit: "Editar",
+    delete: "Eliminar",
+    confirmDelete: "Eliminar departamento",
+    confirmDeleteBody: "Se eliminará el departamento y su contrato. Esta acción no se puede deshacer.",
+    markVacant: "Marcar como vacío",
+    manageLease: "Gestionar contrato",
+    addLease: "Agregar inquilino y contrato",
+    editLease: "Editar inquilino y contrato",
+    apartmentSection: "Departamento",
+    leaseSection: "Inquilino y contrato",
+    name: "Nombre / unidad",
+    address: "Dirección",
+    tenantName: "Nombre del inquilino",
+    phone: "Teléfono",
+    email: "Correo electrónico",
+    leaseStart: "Inicio del contrato",
+    leaseEnd: "Fin del contrato",
+    monthlyRent: "Renta mensual (MXN)",
+    dueDay: "Día de pago del mes",
+    deposit: "Depósito (MXN)",
+    save: "Guardar",
+    cancel: "Cancelar",
+    totalApartments: "Departamentos",
+    occupiedCount: "Ocupados",
+    vacantCount: "Vacíos",
+    monthlyIncome: "Renta mensual total",
+    optional: "opcional",
+    dueDayValue: (n) => `Día ${n}`,
+    errors: {
+      nameRequired: "El nombre es obligatorio.",
+      tenantRequired: "El nombre del inquilino es obligatorio.",
+      emailInvalid: "Ingresa un correo válido.",
+      startRequired: "El inicio del contrato es obligatorio.",
+      endRequired: "El fin del contrato es obligatorio.",
+      endAfterStart: "El fin del contrato debe ser posterior al inicio.",
+      rentPositive: "La renta debe ser un número entero mayor que 0.",
+      dueDayRange: "El día de pago debe ser un entero de 1 a 31.",
+      depositNegative: "El depósito debe ser un entero de 0 o más.",
+      dateInvalid: "Ingresa una fecha válida.",
     },
   },
 };

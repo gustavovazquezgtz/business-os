@@ -151,7 +151,11 @@ export function PropertiesClient({ t }: { t: PropertiesStrings }) {
                                   {occupied && (
                                     <button
                                       type="button"
-                                      onClick={() => markVacant(a.id)}
+                                      onClick={() => {
+                                        markVacant(a.id);
+                                        // An open edit form still holds the old lease; close it so Save can't restore it.
+                                        if (typeof formFor === "object" && formFor?.id === a.id) setFormFor(null);
+                                      }}
                                       className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-text-secondary hover:bg-bg hover:text-text-primary"
                                     >
                                       <UserMinus size={14} />
